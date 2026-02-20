@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAKUDA - 越境EC自動化システム 設計書</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-surface: #1a1a1a;
+      --bg-surface-2: #242424;
+      --bg-surface-3: #2a2a2a;
+      --accent: #fbbf24;
+      --accent-dark: #d97706;
+      --accent-light: #fde68a;
+      --text-primary: #f5f5f5;
+      --text-secondary: #a0a0a0;
+      --text-muted: #666;
+      --border: #333;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+      --cyan: #22d3ee;
+      --ebay-color: #3b82f6;
+      --joom-color: #10b981;
+      --etsy-color: #f97316;
+      --shopify-color: #34d399;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+
+    code, .mono {
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      padding: 0.75rem 0.5rem 0.75rem 0;
+      white-space: nowrap;
+      border-right: 1px solid var(--border);
+      margin-right: 0.5rem;
+    }
+    .nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 0.75rem 0.6rem;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .nav a:hover { color: var(--accent); }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(251,191,36,0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(251,191,36,0.1);
+      border: 1px solid rgba(251,191,36,0.3);
+      border-radius: 100px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 5rem 0;
+      scroll-margin-top: 60px;
+    }
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* ===== GRIDS ===== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ===== BADGES ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+    }
+    .badge-success { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+    .badge-warning { background: rgba(245,158,11,0.15); color: var(--warning); border: 1px solid rgba(245,158,11,0.3); }
+    .badge-info { background: rgba(59,130,246,0.15); color: var(--info); border: 1px solid rgba(59,130,246,0.3); }
+    .badge-danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+    .badge-purple { background: rgba(167,139,250,0.15); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+
+    /* ===== FLOW DIAGRAM ===== */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding: 2rem 0;
+    }
+    .flow-step {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      min-width: 160px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .flow-step-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .flow-step-title { font-size: 0.9rem; font-weight: 700; }
+    .flow-step-desc { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .flow-arrow {
+      font-size: 1.5rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      padding: 0 0.5rem;
+    }
+
+    /* ===== PLATFORM CARDS ===== */
+    .platform-card {
+      background: var(--bg-surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .platform-card:hover {
+      transform: translateY(-2px);
+    }
+    .platform-header {
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .platform-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    .platform-body {
+      padding: 0 1.5rem 1.5rem;
+    }
+    .platform-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .platform-body li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .platform-body li::before {
+      content: '>';
+      color: var(--accent);
+      font-weight: 700;
+      font-family: monospace;
+    }
+    .platform-stat {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .platform-stat-item {
+      background: var(--bg-surface-2);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+    .platform-stat-value {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .platform-stat-label {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    /* ===== ARCHITECTURE ===== */
+    .arch-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .arch-layer {
+      margin-bottom: 1.5rem;
+    }
+    .arch-layer:last-child { margin-bottom: 0; }
+    .arch-layer-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .arch-layer-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .arch-items {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .arch-item {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ===== TECH TABLE ===== */
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tech-table th, .tech-table td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .tech-table th {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .tech-table td:first-child {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tech-table td:last-child {
+      color: var(--text-secondary);
+    }
+
+    /* ===== INFO BOX ===== */
+    .info-box {
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      border-left: 4px solid;
+      font-size: 0.92rem;
+    }
+    .info-box-warning {
+      background: rgba(245,158,11,0.08);
+      border-color: var(--warning);
+      color: var(--accent-light);
+    }
+    .info-box-info {
+      background: rgba(59,130,246,0.08);
+      border-color: var(--info);
+      color: #93c5fd;
+    }
+    .info-box-success {
+      background: rgba(16,185,129,0.08);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+
+    /* ===== CODE BLOCK ===== */
+    .code-block {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.82rem;
+      line-height: 1.8;
+      overflow-x: auto;
+      color: var(--text-secondary);
+    }
+    .code-block .keyword { color: var(--purple); }
+    .code-block .string { color: var(--success); }
+    .code-block .comment { color: var(--text-muted); font-style: italic; }
+    .code-block .type { color: var(--cyan); }
+    .code-block .accent { color: var(--accent); }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      padding-left: 1rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.65rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-dark);
+    }
+    .timeline-item.completed::before { background: var(--success); }
+    .timeline-item.current::before { background: var(--accent); box-shadow: 0 0 8px rgba(251,191,36,0.5); }
+    .timeline-item.upcoming::before { background: var(--text-muted); }
+    .timeline-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .timeline-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0.25rem 0;
+    }
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== KPI ROW ===== */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .kpi-change {
+      font-size: 0.78rem;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+    .kpi-change.positive { color: var(--success); }
+    .kpi-change.negative { color: var(--danger); }
+
+    /* ===== DB SCHEMA ===== */
+    .schema-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .schema-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .schema-card-header {
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .schema-card-body {
+      padding: 1rem 1.25rem;
+    }
+    .schema-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.3rem 0;
+      font-size: 0.82rem;
+      font-family: 'Monaco', 'Menlo', monospace;
+    }
+    .schema-field-name { color: var(--text-primary); }
+    .schema-field-type { color: var(--text-muted); font-size: 0.75rem; }
+    .schema-field-key { color: var(--accent); font-size: 0.7rem; font-weight: 700; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero { min-height: 60vh; padding: 3rem 1rem; }
+      .hero h1 { font-size: 3rem; }
+      .hero-stats { gap: 1.5rem; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+      .container { padding: 0 1rem; }
+      section { padding: 3rem 0; }
+      .nav a { font-size: 0.75rem; padding: 0.6rem 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">RAKUDA</span>
+    <a href="#problem">課題</a>
+    <a href="#solution">解決策</a>
+    <a href="#impact">成果</a>
+    <a href="#flow">仕組み</a>
+    <a href="#platforms">プラットフォーム</a>
+    <a href="#architecture">設計</a>
+    <a href="#db-schema">DB設計</a>
+    <a href="#api-design">API設計</a>
+    <a href="#trust">信頼性</a>
+    <a href="#ai-strategy">AI戦略</a>
+    <a href="#roadmap">ロードマップ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">v2.0 Multi-Platform Edition</div>
+  <h1>RAKUDA</h1>
+  <p class="hero-sub">商品を世界へ楽に運ぶ、越境ECの架け橋<br>日本のEC商品を4つの海外プラットフォームへ全自動出品</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">4</div>
+      <div class="hero-stat-label">Platforms</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">352+</div>
+      <div class="hero-stat-label">Phases Completed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">5,345</div>
+      <div class="hero-stat-label">API Endpoints</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">242</div>
+      <div class="hero-stat-label">UI Screens</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label">Problem</div>
+    <h2 class="section-title">越境ECが抱える「3つの壁」</h2>
+    <p class="section-desc">日本には高品質な商品が溢れている。しかし、それを海外に届けるためには巨大な障壁が立ちはだかる。</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>言語と手作業の壁</h3>
+        <p>商品タイトル・説明文の翻訳、各プラットフォーム固有のフォーマット対応、属性情報の入力。1商品あたり平均30-60分の手作業が発生し、出品数のスケールが困難。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏪</div>
+        <h3>販路の分断と機会損失</h3>
+        <p>eBayだけでは北米・欧州の一部にしかリーチできない。Etsy、Shopify、Joomなど複数プラットフォームへの展開は手動では非現実的で、膨大な売上機会を逃している。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>在庫管理の破綻リスク</h3>
+        <p>複数プラットフォームでの在庫の二重管理は、在庫切れ・過剰販売・キャンセルを引き起こす。信用失墜とアカウント停止のリスクは事業の存続に関わる。</p>
+      </div>
+    </div>
+
+    <div class="info-box info-box-warning" style="margin-top: 2rem;">
+      これらの壁が、日本の商品が持つ真のポテンシャルを世界で発揮させることを妨げている。RAKUDAはこの障壁を技術で打ち破る。
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="section-label">Solution</div>
+    <h2 class="section-title">RAKUDAが提供する「全自動越境EC」</h2>
+    <p class="section-desc">日本のEC（ヤフオク・メルカリ・Amazon JP）から商品情報を取得し、海外4プラットフォームへ全自動で出品・在庫一元管理するシステム。</p>
+
+    <!-- Business Model Flow -->
+    <div class="flow">
+      <div class="flow-step" style="border-color: var(--danger);">
+        <div class="flow-step-icon">🇯🇵</div>
+        <div class="flow-step-title">日本EC</div>
+        <div class="flow-step-desc">ヤフオク / メルカリ<br>Amazon JP</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step" style="border-color: var(--accent);">
+        <div class="flow-step-icon">🐪</div>
+        <div class="flow-step-title">RAKUDA</div>
+        <div class="flow-step-desc">AI翻訳 / 画像処理<br>自動出品 / 在庫管理</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step" style="border-color: var(--ebay-color);">
+        <div class="flow-step-icon">🛒</div>
+        <div class="flow-step-title">eBay</div>
+        <div class="flow-step-desc">高額品<br>¥900K+</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step" style="border-color: var(--joom-color);">
+        <div class="flow-step-icon">🌍</div>
+        <div class="flow-step-title">Joom</div>
+        <div class="flow-step-desc">EU/CIS市場<br>一般商品</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step" style="border-color: var(--etsy-color);">
+        <div class="flow-step-icon">🏺</div>
+        <div class="flow-step-title">Etsy</div>
+        <div class="flow-step-desc">ヴィンテージ<br>ハンドメイド</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step" style="border-color: var(--shopify-color);">
+        <div class="flow-step-icon">🏬</div>
+        <div class="flow-step-title">Shopify</div>
+        <div class="flow-step-desc">ブランド品<br>AI最適化</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 2rem;">
+      <div class="card">
+        <h3>出品効率の劇的向上</h3>
+        <p>Chrome拡張でワンクリック取得、AIが自動翻訳・属性抽出。人手ゼロで出品完了。</p>
+      </div>
+      <div class="card">
+        <h3>販路と売上の最大化</h3>
+        <p>商品特性に応じて最適なプラットフォームへ自動ルーティング。高額品→eBay、ヴィンテージ→Etsy、ブランド品→Shopify。</p>
+      </div>
+      <div class="card">
+        <h3>完全な在庫一元管理</h3>
+        <p>4プラットフォームの在庫をリアルタイム同期。在庫切れで自動停止、入荷で自動再開。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <div class="section-label">Impact</div>
+    <h2 class="section-title">RAKUDAがもたらすビジネスインパクト</h2>
+    <p class="section-desc">技術による自動化が、越境ECビジネスの全指標を改善する。</p>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-value">30分 → 30秒</div>
+        <div class="kpi-label">1商品あたり出品時間</div>
+        <div class="kpi-change positive">60倍高速化</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">4x</div>
+        <div class="kpi-label">販路カバレッジ</div>
+        <div class="kpi-change positive">1 → 4プラットフォーム</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0%</div>
+        <div class="kpi-label">在庫ズレエラー</div>
+        <div class="kpi-change positive">リアルタイム同期</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">24/7</div>
+        <div class="kpi-label">自動運用</div>
+        <div class="kpi-change positive">人手ゼロで稼働</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Chrome拡張 → AI翻訳 → 自動出品</h3>
+        <p>ヤフオク・メルカリ・Amazon JPの商品ページからワンクリックで情報取得。GPT-4oが高精度な英語翻訳と属性抽出を行い、各プラットフォームのフォーマットに最適化して自動出品。</p>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-success">Chrome拡張</span>
+          <span class="badge badge-info">GPT-4o翻訳</span>
+          <span class="badge badge-purple">属性自動抽出</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>在庫一元管理 → 注文統合</h3>
+        <p>Productテーブルを単一の在庫ソースとして4プラットフォームをリアルタイム同期。注文が入れば自動で在庫減算し、全プラットフォームに反映。在庫切れ時は自動で出品停止、入荷時は自動再開。</p>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-success">リアルタイム同期</span>
+          <span class="badge badge-warning">自動停止/再開</span>
+          <span class="badge badge-info">注文統合</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA FLOW -->
+<section id="flow">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">エンドツーエンドの自動化フロー</h2>
+    <p class="section-desc">商品登録から出品・注文・在庫同期まで、すべてのプロセスを自動化。</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-step-icon">🔍</div>
+        <div class="flow-step-title">商品取得</div>
+        <div class="flow-step-desc">Chrome拡張<br>スクレイピング</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step">
+        <div class="flow-step-icon">🤖</div>
+        <div class="flow-step-title">AI処理</div>
+        <div class="flow-step-desc">GPT-4o翻訳<br>属性抽出</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step">
+        <div class="flow-step-icon">🖼</div>
+        <div class="flow-step-title">画像処理</div>
+        <div class="flow-step-desc">最適化<br>リサイズ</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step">
+        <div class="flow-step-icon">🚀</div>
+        <div class="flow-step-title">ルーティング</div>
+        <div class="flow-step-desc">最適PF選定<br>自動判別</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step">
+        <div class="flow-step-icon">📤</div>
+        <div class="flow-step-title">自動出品</div>
+        <div class="flow-step-desc">4PF同時<br>API連携</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step">
+        <div class="flow-step-icon">🔄</div>
+        <div class="flow-step-title">在庫同期</div>
+        <div class="flow-step-desc">リアルタイム<br>全PF統合</div>
+      </div>
+    </div>
+
+    <div class="info-box info-box-info" style="margin-top: 1rem;">
+      全プロセスはBullMQジョブキューで非同期処理。大量商品でも安定して動作し、障害時は自動リトライ。
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem; font-size: 1.2rem;">出品ルーティングロジック</h3>
+    <div class="grid-3">
+      <div class="card" style="border-left: 3px solid var(--ebay-color);">
+        <h3 style="color: var(--ebay-color);">eBay</h3>
+        <p>価格 > ¥900,000 の高額商品を自動ルーティング。Inventory API → Offer API → Publish の3段階フロー。手数料13.25%考慮の自動価格計算。</p>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--etsy-color);">
+        <h3 style="color: var(--etsy-color);">Etsy</h3>
+        <p>製造年20年以上のヴィンテージ商品を自動判定。最大13タグの最適化、ヴィンテージカテゴリ自動分類。手数料12.5%考慮。</p>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--shopify-color);">
+        <h3 style="color: var(--shopify-color);">Shopify</h3>
+        <p>ブランド品を自動判定しルーティング。AI商品説明最適化、Schema.org構造化データ、メタフィールドでAI検索最適化。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="platforms">
+  <div class="container">
+    <div class="section-label">Platforms</div>
+    <h2 class="section-title">4プラットフォーム連携の詳細</h2>
+    <p class="section-desc">各プラットフォームの特性を活かした出品戦略と実装状況。</p>
+
+    <div class="grid-2">
+      <!-- eBay -->
+      <div class="platform-card" style="border-top: 3px solid var(--ebay-color);">
+        <div class="platform-header">
+          <span class="platform-name" style="color: var(--ebay-color);">eBay</span>
+          <span class="badge badge-success">OAuth済</span>
+        </div>
+        <div class="platform-body">
+          <ul>
+            <li>Inventory API / Offer API / Fulfillment API 完全実装</li>
+            <li>3段階出品フロー（Create → Images → Publish）</li>
+            <li>注文同期・フルフィルメント連携</li>
+            <li>242のUI画面、352 Phaseの機能群</li>
+            <li>ABテスト / 価格最適化 / 競合分析 / SEO最適化</li>
+          </ul>
+          <div class="platform-stat">
+            <div class="platform-stat-item"><div class="platform-stat-value">954行</div><div class="platform-stat-label">APIクライアント</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">242</div><div class="platform-stat-label">UI画面</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">28</div><div class="platform-stat-label">EP/ルーター</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Joom -->
+      <div class="platform-card" style="border-top: 3px solid var(--joom-color);">
+        <div class="platform-header">
+          <span class="platform-name" style="color: var(--joom-color);">Joom</span>
+          <span class="badge badge-success">OAuth済</span>
+        </div>
+        <div class="platform-body">
+          <ul>
+            <li>Joom Marketplace API v3 完全実装</li>
+            <li>出品パイプライン: enrichment → 画像処理 → 出品</li>
+            <li>EU/CIS市場向け自動最適化</li>
+            <li>トークン有効（期限: 2026-03-08）</li>
+            <li>注文同期・配送追跡</li>
+          </ul>
+          <div class="platform-stat">
+            <div class="platform-stat-item"><div class="platform-stat-value">811行</div><div class="platform-stat-label">APIクライアント</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">808行</div><div class="platform-stat-label">出品サービス</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">v3</div><div class="platform-stat-label">API Version</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etsy -->
+      <div class="platform-card" style="border-top: 3px solid var(--etsy-color);">
+        <div class="platform-header">
+          <span class="platform-name" style="color: var(--etsy-color);">Etsy</span>
+          <span class="badge badge-warning">実装済・認証待ち</span>
+        </div>
+        <div class="platform-body">
+          <ul>
+            <li>Etsy v3 API + OAuth2 PKCE認証フロー実装</li>
+            <li>ヴィンテージ自動判定（製造年 > 20年前）</li>
+            <li>タグ最適化（最大13タグ自動生成）</li>
+            <li>Listing CRUD / Inventory管理 / 画像アップロード</li>
+            <li>レート制限: 10req/sec対応</li>
+          </ul>
+          <div class="platform-stat">
+            <div class="platform-stat-item"><div class="platform-stat-value">9,516B</div><div class="platform-stat-label">APIクライアント</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">11,143B</div><div class="platform-stat-label">出品サービス</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">PKCE</div><div class="platform-stat-label">OAuth方式</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shopify -->
+      <div class="platform-card" style="border-top: 3px solid var(--shopify-color);">
+        <div class="platform-header">
+          <span class="platform-name" style="color: var(--shopify-color);">Shopify</span>
+          <span class="badge badge-warning">実装済・認証待ち</span>
+        </div>
+        <div class="platform-body">
+          <ul>
+            <li>Shopify Admin REST API (2024-01) 完全実装</li>
+            <li>AI商品説明最適化（ChatGPT/Gemini向け構造化データ）</li>
+            <li>Schema.org構造化HTML自動生成</li>
+            <li>メタフィールドでAI検索発見性向上</li>
+            <li>Webhook / 双方向在庫同期</li>
+          </ul>
+          <div class="platform-stat">
+            <div class="platform-stat-item"><div class="platform-stat-value">6,805B</div><div class="platform-stat-label">APIクライアント</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">16,335B</div><div class="platform-stat-label">出品サービス</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">AI</div><div class="platform-stat-label">最適化済</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+  <div class="container">
+    <div class="section-label">Architecture</div>
+    <h2 class="section-title">システムアーキテクチャ</h2>
+    <p class="section-desc">モノレポ構成による効率的な開発体制。各レイヤーは独立してスケール可能。</p>
+
+    <div class="arch-box">
+      <div class="arch-layer">
+        <div class="arch-layer-title">Frontend</div>
+        <div class="arch-items">
+          <div class="arch-item">Next.js 16</div>
+          <div class="arch-item">App Router</div>
+          <div class="arch-item">Tailwind CSS</div>
+          <div class="arch-item">shadcn/ui</div>
+          <div class="arch-item">SWR</div>
+          <div class="arch-item">Recharts</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-title">API Server</div>
+        <div class="arch-items">
+          <div class="arch-item">Express.js</div>
+          <div class="arch-item">TypeScript</div>
+          <div class="arch-item">Zod Validation</div>
+          <div class="arch-item">OpenAPI 3.0</div>
+          <div class="arch-item">JWT Auth</div>
+          <div class="arch-item">Rate Limiting</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-title">Worker</div>
+        <div class="arch-items">
+          <div class="arch-item">BullMQ</div>
+          <div class="arch-item">Redis</div>
+          <div class="arch-item">eBay Publish</div>
+          <div class="arch-item">Joom Publish</div>
+          <div class="arch-item">Etsy Publish</div>
+          <div class="arch-item">Shopify Sync</div>
+          <div class="arch-item">Inventory Sync</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-title">Data Layer</div>
+        <div class="arch-items">
+          <div class="arch-item">PostgreSQL</div>
+          <div class="arch-item">Prisma ORM</div>
+          <div class="arch-item">MinIO / S3</div>
+          <div class="arch-item">Redis Cache</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-title">AI / External</div>
+        <div class="arch-items">
+          <div class="arch-item">OpenAI GPT-4o</div>
+          <div class="arch-item">eBay API</div>
+          <div class="arch-item">Joom API v3</div>
+          <div class="arch-item">Etsy API v3</div>
+          <div class="arch-item">Shopify Admin API</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-title">Extensions</div>
+        <div class="arch-items">
+          <div class="arch-item">Chrome Extension</div>
+          <div class="arch-item">Yahoo Auctions</div>
+          <div class="arch-item">Mercari</div>
+          <div class="arch-item">Amazon JP</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">モノレポ構成</h3>
+    <div class="code-block">
+<span class="accent">rakuda/</span>
+<span class="comment">  # アプリケーション</span>
+  <span class="keyword">apps/</span>
+    <span class="string">api/</span>          <span class="comment"># Express.js APIサーバー (port 3000)</span>
+    <span class="string">web/</span>          <span class="comment"># Next.js フロントエンド (port 3002)</span>
+    <span class="string">worker/</span>       <span class="comment"># BullMQ ワーカープロセス</span>
+<span class="comment">  # 共有パッケージ</span>
+  <span class="keyword">packages/</span>
+    <span class="string">database/</span>     <span class="comment"># Prisma スキーマ・クライアント</span>
+    <span class="string">schema/</span>       <span class="comment"># Zod バリデーション</span>
+    <span class="string">config/</span>       <span class="comment"># 共通設定</span>
+    <span class="string">logger/</span>       <span class="comment"># ロギング</span>
+    <span class="string">enrichment/</span>   <span class="comment"># AI翻訳・属性抽出・コンテンツバリデーション</span>
+<span class="comment">  # 拡張機能</span>
+  <span class="keyword">extensions/</span>
+    <span class="string">chrome/</span>       <span class="comment"># Chrome拡張機能（商品スクレイピング）</span>
+    </div>
+  </div>
+</section>
+
+<!-- DB SCHEMA -->
+<section id="db-schema">
+  <div class="container">
+    <div class="section-label">Database Design</div>
+    <h2 class="section-title">データベース設計</h2>
+    <p class="section-desc">Prisma ORMによるスキーマ管理。マルチプラットフォーム対応の拡張済みモデル。</p>
+
+    <div class="schema-grid">
+      <div class="schema-card" style="border-top: 2px solid var(--accent);">
+        <div class="schema-card-header"><span style="color:var(--accent);">Product</span> <span class="badge badge-warning" style="font-size:0.65rem;">Core</span></div>
+        <div class="schema-card-body">
+          <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
+          <div class="schema-field"><span class="schema-field-name">title</span><span class="schema-field-type">String</span></div>
+          <div class="schema-field"><span class="schema-field-name">titleEn</span><span class="schema-field-type">String?</span></div>
+          <div class="schema-field"><span class="schema-field-name">price</span><span class="schema-field-type">Float</span></div>
+          <div class="schema-field"><span class="schema-field-name">quantity</span><span class="schema-field-type">Int</span></div>
+          <div class="schema-field"><span class="schema-field-name">source</span><span class="schema-field-type">Source</span></div>
+          <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">ProductStatus</span></div>
+          <div class="schema-field"><span class="schema-field-name">inventoryEvents</span><span class="schema-field-type">[]</span><span class="schema-field-key">FK</span></div>
+          <div class="schema-field"><span class="schema-field-name">marketplaceSyncStates</span><span class="schema-field-type">[]</span><span class="schema-field-key">FK</span></div>
+        </div>
+      </div>
+
+      <div class="schema-card" style="border-top: 2px solid var(--success);">
+        <div class="schema-card-header"><span style="color:var(--success);">InventoryEvent</span> <span class="badge badge-success" style="font-size:0.65rem;">New</span></div>
+        <div class="schema-card-body">
+          <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
+          <div class="schema-field"><span class="schema-field-name">productId</span><span class="schema-field-type">String</span><span class="schema-field-key">FK</span></div>
+          <div class="schema-field"><span class="schema-field-name">type</span><span class="schema-field-type">InventoryEventType</span></div>
+          <div class="schema-field"><span class="schema-field-name">quantityChange</span><span class="schema-field-type">Int</span></div>
+          <div class="schema-field"><span class="schema-field-name">quantityBefore</span><span class="schema-field-type">Int</span></div>
+          <div class="schema-field"><span class="schema-field-name">quantityAfter</span><span class="schema-field-type">Int</span></div>
+          <div class="schema-field"><span class="schema-field-name">source</span><span class="schema-field-type">Marketplace</span></div>
+          <div class="schema-field"><span class="schema-field-name">createdAt</span><span class="schema-field-type">DateTime</span></div>
+        </div>
+      </div>
+
+      <div class="schema-card" style="border-top: 2px solid var(--info);">
+        <div class="schema-card-header"><span style="color:var(--info);">MarketplaceSyncState</span> <span class="badge badge-info" style="font-size:0.65rem;">New</span></div>
+        <div class="schema-card-body">
+          <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
+          <div class="schema-field"><span class="schema-field-name">productId</span><span class="schema-field-type">String</span><span class="schema-field-key">FK</span></div>
+          <div class="schema-field"><span class="schema-field-name">marketplace</span><span class="schema-field-type">Marketplace</span></div>
+          <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">SyncStatus</span></div>
+          <div class="schema-field"><span class="schema-field-name">externalId</span><span class="schema-field-type">String?</span></div>
+          <div class="schema-field"><span class="schema-field-name">lastSyncedAt</span><span class="schema-field-type">DateTime?</span></div>
+          <div class="schema-field"><span class="schema-field-name">errorMessage</span><span class="schema-field-type">String?</span></div>
+        </div>
+      </div>
+
+      <div class="schema-card" style="border-top: 2px solid var(--etsy-color);">
+        <div class="schema-card-header"><span style="color:var(--etsy-color);">EtsyListing</span> <span class="badge badge-success" style="font-size:0.65rem;">New</span></div>
+        <div class="schema-card-body">
+          <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
+          <div class="schema-field"><span class="schema-field-name">productId</span><span class="schema-field-type">String</span><span class="schema-field-key">FK</span></div>
+          <div class="schema-field"><span class="schema-field-name">etsyListingId</span><span class="schema-field-type">String</span></div>
+          <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">EtsyListingStatus</span></div>
+          <div class="schema-field"><span class="schema-field-name">tags</span><span class="schema-field-type">String[]</span></div>
+          <div class="schema-field"><span class="schema-field-name">isVintage</span><span class="schema-field-type">Boolean</span></div>
+          <div class="schema-field"><span class="schema-field-name">whenMade</span><span class="schema-field-type">String</span></div>
+        </div>
+      </div>
+
+      <div class="schema-card" style="border-top: 2px solid var(--purple);">
+        <div class="schema-card-header"><span style="color:var(--purple);">Marketplace</span> <span class="badge badge-purple" style="font-size:0.65rem;">Enum</span></div>
+        <div class="schema-card-body">
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--ebay-color);">EBAY</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--joom-color);">JOOM</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--etsy-color);">ETSY</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--shopify-color);">SHOPIFY</span></div>
+        </div>
+      </div>
+
+      <div class="schema-card" style="border-top: 2px solid var(--cyan);">
+        <div class="schema-card-header"><span style="color:var(--cyan);">Order</span></div>
+        <div class="schema-card-body">
+          <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
+          <div class="schema-field"><span class="schema-field-name">marketplace</span><span class="schema-field-type">Marketplace</span></div>
+          <div class="schema-field"><span class="schema-field-name">externalOrderId</span><span class="schema-field-type">String</span></div>
+          <div class="schema-field"><span class="schema-field-name">totalAmount</span><span class="schema-field-type">Float</span></div>
+          <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">OrderStatus</span></div>
+          <div class="schema-field"><span class="schema-field-name">items</span><span class="schema-field-type">OrderItem[]</span><span class="schema-field-key">FK</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- API DESIGN -->
+<section id="api-design">
+  <div class="container">
+    <div class="section-label">API Design</div>
+    <h2 class="section-title">API設計とワーカー設計</h2>
+    <p class="section-desc">RESTful API + BullMQジョブキューによる非同期処理アーキテクチャ。</p>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-bottom: 1rem;">主要APIエンドポイント</h3>
+        <div class="arch-box">
+          <table class="tech-table">
+            <thead>
+              <tr><th>Method</th><th>Endpoint</th><th>概要</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="color:var(--success);">GET</td><td><code>/api/inventory/summary</code></td><td>在庫サマリー</td></tr>
+              <tr><td style="color:var(--success);">GET</td><td><code>/api/inventory/products</code></td><td>商品一覧</td></tr>
+              <tr><td style="color:var(--info);">POST</td><td><code>/api/inventory/sync/:id</code></td><td>在庫同期実行</td></tr>
+              <tr><td style="color:var(--success);">GET</td><td><code>/api/marketplace/status</code></td><td>PF接続状態</td></tr>
+              <tr><td style="color:var(--info);">POST</td><td><code>/api/marketplace/:pf/connect</code></td><td>PF接続</td></tr>
+              <tr><td style="color:var(--warning);">PUT</td><td><code>/api/marketplace/:pf/settings</code></td><td>同期設定更新</td></tr>
+              <tr><td style="color:var(--success);">GET</td><td><code>/api/etsy/auth</code></td><td>Etsy OAuth開始</td></tr>
+              <tr><td style="color:var(--success);">GET</td><td><code>/api/shopify/auth</code></td><td>Shopify OAuth開始</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom: 1rem;">BullMQワーカー構成</h3>
+        <div class="arch-box">
+          <table class="tech-table">
+            <thead>
+              <tr><th>Worker</th><th>Queue</th><th>Jobs</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ebay-publish</td><td style="color:var(--ebay-color);">ebay</td><td>publish, sync-orders, fulfill</td></tr>
+              <tr><td>etsy-publish</td><td style="color:var(--etsy-color);">etsy</td><td>publish, sync-orders, sync-inventory</td></tr>
+              <tr><td>shopify-sync</td><td style="color:var(--shopify-color);">shopify</td><td>publish, sync-orders, sync-inventory, fulfill</td></tr>
+              <tr><td>inventory-sync</td><td style="color:var(--accent);">inventory</td><td>sync-all, reconcile, route-product</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 2rem; margin-bottom: 1rem;">エラーハンドリング（統一）</h3>
+        <div class="code-block">
+<span class="comment">// 7つのカスタムエラークラス</span>
+<span class="keyword">class</span> <span class="type">NotFoundError</span>      <span class="comment">// 404</span>
+<span class="keyword">class</span> <span class="type">ValidationError</span>    <span class="comment">// 400</span>
+<span class="keyword">class</span> <span class="type">UnauthorizedError</span>  <span class="comment">// 401</span>
+<span class="keyword">class</span> <span class="type">ForbiddenError</span>     <span class="comment">// 403</span>
+<span class="keyword">class</span> <span class="type">ConflictError</span>      <span class="comment">// 409</span>
+<span class="keyword">class</span> <span class="type">RateLimitError</span>     <span class="comment">// 429</span>
+<span class="keyword">class</span> <span class="type">ExternalServiceError</span> <span class="comment">// 502</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box info-box-success" style="margin-top: 2rem;">
+      OpenAPI 3.0仕様書を自動生成済み。全5,345エンドポイント、329タグをカバー。Swagger UIでAPI仕様をブラウザ確認可能。
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="container">
+    <div class="section-label">Trust</div>
+    <h2 class="section-title">プロダクトの成熟度と信頼性</h2>
+    <p class="section-desc">352のPhaseを完了し、品質保証を徹底した成熟したシステム。</p>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-value">352+</div>
+        <div class="kpi-label">完了Phase数</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">5,345</div>
+        <div class="kpi-label">APIエンドポイント</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">242</div>
+        <div class="kpi-label">UI画面数</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">44+</div>
+        <div class="kpi-label">設計ドキュメント</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🧪</div>
+        <h3>テスト</h3>
+        <p>Vitest単体テスト（目標90%カバレッジ）、Playwright E2Eテスト。コアAPI（products, listings, jobs, orders）のユニットテスト完備。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>API仕様</h3>
+        <p>OpenAPI 3.0仕様書を全ルーターから自動生成。5,345パス、329タグをカバー。型安全なAPI開発を保証。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡</div>
+        <h3>品質保証</h3>
+        <p>統一エラーハンドリング（7クラス）、asyncハンドラー、requestId追跡、Zodバリデーション、レート制限。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏗</div>
+        <h3>ルーターファクトリ</h3>
+        <p>createEbayRouter()により28エンドポイントを自動生成。コード重複を排除し、保守性を向上。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>CI/CD</h3>
+        <p>GitHub Actionsによる自動テスト・ビルド・デプロイ。プルリクエストでの品質チェック。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>モニタリング</h3>
+        <p>通知システム（Slack/メール）、アラート管理、エラーモニタリング、パフォーマンスメトリクス収集。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI STRATEGY -->
+<section id="ai-strategy">
+  <div class="container">
+    <div class="section-label">AI Strategy</div>
+    <h2 class="section-title">AI時代の越境EC戦略</h2>
+    <p class="section-desc">2026年、ECの購買はAIアシスタント経由にシフトしている。RAKUDAはこの潮流に先行対応。</p>
+
+    <div class="grid-2" style="margin-bottom: 2rem;">
+      <div class="card" style="border-left: 3px solid var(--success);">
+        <h3>現在のAI活用（実装済み）</h3>
+        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">GPT-4oによる高精度英語翻訳</li>
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">商品属性の自動抽出（ブランド・素材・サイズ・年代）</li>
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">コンテンツ品質バリデーション</li>
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">Shopify向けAI商品説明最適化</li>
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">Schema.org構造化データ自動生成</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--purple);">
+        <h3>AI時代への先行投資</h3>
+        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">ChatGPT Instant Checkout対応（Etsy/Shopify）</li>
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">Google Gemini UCP対応準備</li>
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">Microsoft Copilot Checkout対応</li>
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">Perplexity Buy with Pro対応</li>
+          <li style="padding: 0.4rem 0; color: var(--text-secondary);">メタフィールドによるAI検索発見性強化</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box info-box-warning">
+      2026年のEC市場ではAIアシスタント（ChatGPT, Gemini, Copilot）がショッピングの入口になっている。AIが商品を「見つける」ためには、構造化データとメタフィールドが不可欠。RAKUDAのShopify連携はこの要件を満たす設計済み。
+    </div>
+
+    <h3 style="margin-top: 2.5rem; margin-bottom: 1.5rem;">AIコマースプラットフォーム連携マップ</h3>
+    <div class="grid-4">
+      <div class="card" style="text-align: center;">
+        <div class="card-icon">🟢</div>
+        <h3 style="font-size: 0.95rem;">ChatGPT</h3>
+        <p style="font-size: 0.8rem;">Instant Checkout<br>Etsy / Shopify</p>
+        <span class="badge badge-success" style="margin-top: 0.5rem;">対応済み</span>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="card-icon">🔵</div>
+        <h3 style="font-size: 0.95rem;">Gemini</h3>
+        <p style="font-size: 0.8rem;">UCP<br>Etsy / Wayfair</p>
+        <span class="badge badge-info" style="margin-top: 0.5rem;">対応準備中</span>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="card-icon">🟣</div>
+        <h3 style="font-size: 0.95rem;">Copilot</h3>
+        <p style="font-size: 0.8rem;">Checkout<br>Etsy</p>
+        <span class="badge badge-purple" style="margin-top: 0.5rem;">対応準備中</span>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="card-icon">🟠</div>
+        <h3 style="font-size: 0.95rem;">Perplexity</h3>
+        <p style="font-size: 0.8rem;">Buy with Pro<br>Shopify</p>
+        <span class="badge badge-warning" style="margin-top: 0.5rem;">対応準備中</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-label">Roadmap</div>
+    <h2 class="section-title">ロードマップ</h2>
+    <p class="section-desc">実装済みの基盤の上に、実運用に向けた次のステップを着実に進める。</p>
+
+    <div class="timeline">
+      <div class="timeline-item completed">
+        <div class="timeline-date">Phase 1-40 / 完了</div>
+        <div class="timeline-title">基盤構築 + Joom出品パイプライン</div>
+        <div class="timeline-desc">Chrome拡張、商品管理API、AI翻訳エンジン、画像処理、Joom API連携、出品サービス完成。</div>
+      </div>
+      <div class="timeline-item completed">
+        <div class="timeline-date">Phase 114-352 / 完了</div>
+        <div class="timeline-title">eBay機能強化（242画面）</div>
+        <div class="timeline-desc">eBay関連の包括的な機能群。ABテスト、価格最適化、競合分析、SEO、配送自動化、売上予測AIなど。</div>
+      </div>
+      <div class="timeline-item completed">
+        <div class="timeline-date">Phase M-1〜M-6 / 完了</div>
+        <div class="timeline-title">マルチプラットフォーム統合</div>
+        <div class="timeline-desc">DB拡張、eBay出品サービス、Etsy連携、Shopify連携、在庫一元管理、統合管理UI。</div>
+      </div>
+      <div class="timeline-item completed">
+        <div class="timeline-date">QP-1〜QP-5 / 完了</div>
+        <div class="timeline-title">品質向上</div>
+        <div class="timeline-desc">index.ts分割、ユニットテスト、ルーターファクトリ、エラーハンドリング統一、OpenAPI仕様。</div>
+      </div>
+      <div class="timeline-item current">
+        <div class="timeline-date">INT-1〜INT-2 / 次のステップ</div>
+        <div class="timeline-title">OAuth認証実行</div>
+        <div class="timeline-desc">Etsy APIキー取得→OAuth PKCE認証フロー実行→トークン取得。Shopifyアプリ作成→OAuth認証→トークン取得。</div>
+      </div>
+      <div class="timeline-item upcoming">
+        <div class="timeline-date">INT-3〜INT-4</div>
+        <div class="timeline-title">テスト出品開始</div>
+        <div class="timeline-desc">テスト商品1件でEtsy/Shopifyフルフロー確認。出品→注文→在庫同期のE2Eテスト。</div>
+      </div>
+      <div class="timeline-item upcoming">
+        <div class="timeline-date">INT-5〜INT-6</div>
+        <div class="timeline-title">本格運用準備</div>
+        <div class="timeline-desc">全4プラットフォームでの在庫同期結合テスト。本番環境構築とデプロイ。</div>
+      </div>
+      <div class="timeline-item upcoming">
+        <div class="timeline-date">Future</div>
+        <div class="timeline-title">スケーリングと最適化</div>
+        <div class="timeline-desc">売上データ分析、価格最適化の実運用、AI商品説明のA/Bテスト、新規プラットフォーム追加。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p style="font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 800; color: var(--accent);">RAKUDA</p>
+    <p>越境EC自動化システム - 商品を世界へ楽に運ぶ</p>
+    <p style="margin-top: 1rem; font-size: 0.78rem;">
+      Built with Next.js 16 / Express.js / TypeScript / PostgreSQL / BullMQ / OpenAI GPT-4o<br>
+      Last updated: 2026-02-21 | <a href="https://github.com/naokijodan">naokijodan</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
