@@ -608,7 +608,7 @@
   <div class="nav-inner">
     <span class="nav-logo">RAKUDA</span>
     <a href="#problem">課題</a>
-    <a href="#why-4pf">なぜ4PF</a>
+    <a href="#why-4pf">ビジョン</a>
     <a href="#solution">解決策</a>
     <a href="#impact">成果</a>
     <a href="#flow">仕組み</a>
@@ -626,7 +626,7 @@
 <section class="hero">
   <div class="hero-badge">v2.0 Multi-Platform Edition</div>
   <h1>RAKUDA</h1>
-  <p class="hero-sub">商品を世界へ楽に運ぶ、越境ECの架け橋<br>日本のEC商品を4つの海外プラットフォームへ全自動出品</p>
+  <p class="hero-sub">商品を世界へ楽に運ぶ、越境ECの架け橋<br>あらゆる販売チャネルへ全自動出品 &times; 在庫一元管理</p>
   <div class="hero-stats">
     <div class="hero-stat">
       <div class="hero-stat-value">4</div>
@@ -678,15 +678,34 @@
   </div>
 </section>
 
-<!-- WHY 4 PLATFORMS -->
+<!-- VISION -->
 <section id="why-4pf">
   <div class="container">
-    <div class="section-label">Why 4 Platforms</div>
-    <h2 class="section-title">なぜ eBay だけでは不十分なのか</h2>
-    <p class="section-desc">2026年、ECの購買行動は根本的に変わった。AIアシスタントが「買い物の入口」になり、対応プラットフォームにいなければ商品は存在しないのと同じになる。</p>
+    <div class="section-label">Vision</div>
+    <h2 class="section-title">RAKUDAが目指すもの</h2>
+    <p class="section-desc">目的はシンプル。<strong>販売チャネルを増やして売上機会を最大化しながら、在庫は一元管理する。</strong>プラットフォームが増えても、運用負荷は増えない。それがRAKUDAの設計思想。</p>
 
+    <div class="grid-3" style="margin-bottom: 3rem;">
+      <div class="card" style="border-top: 3px solid var(--accent);">
+        <div class="card-icon">🔄</div>
+        <h3>自動化</h3>
+        <p>出品・翻訳・画像処理・価格設定をすべて自動化。プラットフォームが5つになっても10になっても、人手は増えない。</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--accent);">
+        <div class="card-icon">📡</div>
+        <h3>マルチチャネル</h3>
+        <p>マーケットプレイス、自社EC、ソーシャルコマース。売れる場所が増えれば、それだけ売上機会が増える。新チャネルはプラグインのように追加可能。</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--accent);">
+        <div class="card-icon">📦</div>
+        <h3>在庫一元管理</h3>
+        <p>何チャネルあろうと在庫は1つ。無在庫でも有在庫でも、単一のProductテーブルを真実のソースとして全チャネルをリアルタイム同期。</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom: 1.5rem;">なぜ eBay だけでは不十分なのか</h3>
     <div class="info-box info-box-warning">
-      ChatGPT / Gemini / Copilot / Perplexity などのAIアシスタントは、商品検索から購入までをワンストップで完結させる機能を実装し始めた。しかし、これらのAIが直接購入をサポートするのは <strong>Etsy と Shopify</strong> であり、eBay は対象外。つまり、eBay単独ではAI経由の売上を取りこぼす。
+      2026年、ECの購買行動は根本的に変わった。AIアシスタント（ChatGPT, Gemini, Copilot）が「買い物の入口」になり、Instagram/TikTokではライブコマースとショップ機能で直接販売が急増。<strong>1つのプラットフォームに依存すること自体がリスク</strong>であり、同時に機会損失。
     </div>
 
     <h3 style="margin-top: 2.5rem; margin-bottom: 1.5rem;">AIコマースプラットフォームの対応状況</h3>
@@ -733,28 +752,42 @@
       </div>
     </div>
 
-    <h3 style="margin-top: 2.5rem; margin-bottom: 1.5rem;">各プラットフォームの戦略的役割</h3>
-    <div class="grid-2">
+    <h3 style="margin-top: 2.5rem; margin-bottom: 1.5rem;">現在の販売チャネルと拡張ロードマップ</h3>
+    <div class="grid-3">
       <div class="card" style="border-left: 3px solid var(--ebay-color);">
-        <h3 style="color: var(--ebay-color);">eBay - 高額品の主戦場</h3>
-        <p>世界最大のオークション・固定価格マーケットプレイス。高額商品（¥900,000+）で最も実績のあるプラットフォーム。既存の販路として引き続き主力。AI非対応だが、直接検索・リピート顧客が強い。</p>
+        <h3 style="color: var(--ebay-color);">eBay</h3>
+        <p>高額品の主戦場。¥900,000+の商品で実績のあるプラットフォーム。AI非対応だが直接検索・リピート顧客が強い。</p>
+        <span class="badge badge-success" style="margin-top: 0.75rem;">実装済み</span>
       </div>
       <div class="card" style="border-left: 3px solid var(--joom-color);">
-        <h3 style="color: var(--joom-color);">Joom - EU/CIS市場への入口</h3>
-        <p>欧州・CIS諸国に強いマーケットプレイス。一般商品の大量出品に適している。既にOAuth認証済みで出品パイプライン完成。eBayがカバーしきれない地域を補完。</p>
+        <h3 style="color: var(--joom-color);">Joom</h3>
+        <p>EU/CIS市場への入口。eBayがカバーしきれない欧州・CIS地域を補完。OAuth認証済み、出品パイプライン完成。</p>
+        <span class="badge badge-success" style="margin-top: 0.75rem;">実装済み</span>
       </div>
       <div class="card" style="border-left: 3px solid var(--etsy-color);">
-        <h3 style="color: var(--etsy-color);">Etsy - AI時代の最重要プラットフォーム</h3>
-        <p><strong>ChatGPT / Gemini / Copilot の3大AIすべてが対応。</strong>ヴィンテージ・ハンドメイドに特化し、日本の中古品・アンティーク市場と親和性が高い。月額固定費ゼロでリスクなし。AI経由の売上を取るための必須チャネル。</p>
+        <h3 style="color: var(--etsy-color);">Etsy</h3>
+        <p><strong>AI 3社対応（ChatGPT/Gemini/Copilot）。</strong>ヴィンテージ・ハンドメイドに特化。月額固定費ゼロ。AI経由の売上を取る必須チャネル。</p>
+        <span class="badge badge-warning" style="margin-top: 0.75rem;">実装済み・認証待ち</span>
       </div>
       <div class="card" style="border-left: 3px solid var(--shopify-color);">
-        <h3 style="color: var(--shopify-color);">Shopify - ブランド構築とAI検索最適化</h3>
-        <p><strong>ChatGPT Instant Checkout + Perplexity Buy with Pro 対応。</strong>自社ストアとしてブランド力を構築。Schema.org構造化データとメタフィールドでAIが商品を「発見」できる設計。高付加価値ブランド品の販路。</p>
+        <h3 style="color: var(--shopify-color);">Shopify</h3>
+        <p><strong>ChatGPT + Perplexity対応。</strong>自社ストアでブランド構築。Schema.org構造化データでAI検索最適化。</p>
+        <span class="badge badge-warning" style="margin-top: 0.75rem;">実装済み・認証待ち</span>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--pink);">
+        <h3 style="color: var(--pink);">Instagram Shop</h3>
+        <p>ソーシャルコマースの本命。ビジュアル訴求力が強く、ファッション・ジュエリー・ヴィンテージ品と親和性大。Shopify連携で在庫同期可能。</p>
+        <span class="badge badge-purple" style="margin-top: 0.75rem;">次期対応予定</span>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--cyan);">
+        <h3 style="color: var(--cyan);">TikTok Shop</h3>
+        <p>ライブコマース急成長中。若年層への訴求力、バイラル拡散力が強み。ショート動画 + 商品タグで衝動買いを誘発。</p>
+        <span class="badge badge-purple" style="margin-top: 0.75rem;">次期対応予定</span>
       </div>
     </div>
 
     <div class="info-box info-box-success" style="margin-top: 2rem;">
-      <strong>結論:</strong> 4プラットフォーム体制 = eBay（高額品・直接販売）+ Joom（EU/CIS）+ Etsy（AI 3社対応・ヴィンテージ）+ Shopify（AI 2社対応・ブランド構築）。すべてのAIコマースチャネルをカバーし、売上機会を最大化する。
+      <strong>RAKUDAの設計思想:</strong> プラットフォームはプラグイン。新しい販売チャネル（Instagram, TikTok, Amazon Global, etc.）が出てきたら、APIクライアント + 出品サービス + ワーカーを追加するだけ。在庫一元管理の基盤は共通なので、チャネルが増えても運用負荷は変わらない。
     </div>
   </div>
 </section>
@@ -1459,7 +1492,12 @@
       <div class="timeline-item upcoming">
         <div class="timeline-date">Future</div>
         <div class="timeline-title">スケーリングと最適化</div>
-        <div class="timeline-desc">売上データ分析、価格最適化の実運用、AI商品説明のA/Bテスト、新規プラットフォーム追加。</div>
+        <div class="timeline-desc">売上データ分析、価格最適化の実運用、AI商品説明のA/Bテスト。</div>
+      </div>
+      <div class="timeline-item upcoming">
+        <div class="timeline-date">Future</div>
+        <div class="timeline-title">ソーシャルコマース拡張（Instagram / TikTok）</div>
+        <div class="timeline-desc">Instagram Shop連携（Shopify経由の在庫同期）、TikTok Shop連携（ライブコマース・ショート動画×商品タグ）。チャネルを増やしても在庫一元管理の基盤は共通。</div>
       </div>
     </div>
   </div>
