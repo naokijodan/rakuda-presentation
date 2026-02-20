@@ -28,6 +28,8 @@
       --joom-color: #10b981;
       --etsy-color: #f97316;
       --shopify-color: #34d399;
+      --instagram-color: #E4405F;
+      --tiktok-color: #00f2ea;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -254,6 +256,8 @@
     .badge-info { background: rgba(59,130,246,0.15); color: var(--info); border: 1px solid rgba(59,130,246,0.3); }
     .badge-danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
     .badge-purple { background: rgba(167,139,250,0.15); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+    .badge-pink { background: rgba(244,114,182,0.15); color: var(--pink); border: 1px solid rgba(244,114,182,0.3); }
+    .badge-cyan { background: rgba(34,211,238,0.15); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3); }
 
     /* ===== FLOW DIAGRAM ===== */
     .flow {
@@ -575,6 +579,49 @@
     .schema-field-type { color: var(--text-muted); font-size: 0.75rem; }
     .schema-field-key { color: var(--accent); font-size: 0.7rem; font-weight: 700; }
 
+    /* ===== HUB DIAGRAM ===== */
+    .hub-diagram {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .hub-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--shopify-color), #059669);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #000;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hub-spokes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .hub-spoke {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .hub-spoke:hover { border-color: var(--accent); }
+    .hub-spoke-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hub-spoke-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .hub-spoke-desc { font-size: 0.8rem; color: var(--text-muted); }
+
     /* ===== FOOTER ===== */
     footer {
       border-top: 1px solid var(--border);
@@ -598,6 +645,7 @@
       .container { padding: 0 1rem; }
       section { padding: 3rem 0; }
       .nav a { font-size: 0.75rem; padding: 0.6rem 0.4rem; }
+      .hub-center { width: 100px; height: 100px; font-size: 0.9rem; }
     }
   </style>
 </head>
@@ -608,11 +656,13 @@
   <div class="nav-inner">
     <span class="nav-logo">RAKUDA</span>
     <a href="#problem">課題</a>
-    <a href="#why-4pf">ビジョン</a>
+    <a href="#vision">ビジョン</a>
+    <a href="#hub">Hub戦略</a>
     <a href="#solution">解決策</a>
     <a href="#impact">成果</a>
     <a href="#flow">仕組み</a>
-    <a href="#platforms">プラットフォーム</a>
+    <a href="#inventory-model">在庫モデル</a>
+    <a href="#platforms">チャネル</a>
     <a href="#architecture">設計</a>
     <a href="#db-schema">DB設計</a>
     <a href="#api-design">API設計</a>
@@ -624,13 +674,13 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">v2.0 Multi-Platform Edition</div>
+  <div class="hero-badge">v3.0 Social Commerce Edition</div>
   <h1>RAKUDA</h1>
-  <p class="hero-sub">商品を世界へ楽に運ぶ、越境ECの架け橋<br>あらゆる販売チャネルへ全自動出品 &times; 在庫一元管理</p>
+  <p class="hero-sub">商品を世界へ楽に運ぶ、越境ECの架け橋<br>マーケットプレイス &times; 自社EC &times; ソーシャルコマース &times; 在庫一元管理</p>
   <div class="hero-stats">
     <div class="hero-stat">
-      <div class="hero-stat-value">4</div>
-      <div class="hero-stat-label">Platforms</div>
+      <div class="hero-stat-value">6+</div>
+      <div class="hero-stat-label">Channels</div>
     </div>
     <div class="hero-stat">
       <div class="hero-stat-value">352+</div>
@@ -663,12 +713,12 @@
       <div class="card">
         <div class="card-icon">🏪</div>
         <h3>販路の分断と機会損失</h3>
-        <p>eBayだけでは北米・欧州の一部にしかリーチできない。Etsy、Shopify、Joomなど複数プラットフォームへの展開は手動では非現実的で、膨大な売上機会を逃している。</p>
+        <p>eBayだけでは北米・欧州の一部にしかリーチできない。Etsy、Shopify、Instagram、TikTokなど複数チャネルへの展開は手動では非現実的で、膨大な売上機会を逃している。</p>
       </div>
       <div class="card">
         <div class="card-icon">📦</div>
         <h3>在庫管理の破綻リスク</h3>
-        <p>複数プラットフォームでの在庫の二重管理は、在庫切れ・過剰販売・キャンセルを引き起こす。信用失墜とアカウント停止のリスクは事業の存続に関わる。</p>
+        <p>複数プラットフォームでの在庫の二重管理は、在庫切れ・過剰販売・キャンセルを引き起こす。無在庫と有在庫が混在するモデルでは、仕入先の在庫状況との連携も不可欠。</p>
       </div>
     </div>
 
@@ -679,7 +729,7 @@
 </section>
 
 <!-- VISION -->
-<section id="why-4pf">
+<section id="vision">
   <div class="container">
     <div class="section-label">Vision</div>
     <h2 class="section-title">RAKUDAが目指すもの</h2>
@@ -699,7 +749,7 @@
       <div class="card" style="border-top: 3px solid var(--accent);">
         <div class="card-icon">📦</div>
         <h3>在庫一元管理</h3>
-        <p>何チャネルあろうと在庫は1つ。無在庫でも有在庫でも、単一のProductテーブルを真実のソースとして全チャネルをリアルタイム同期。</p>
+        <p>何チャネルあろうと在庫は1つ。無在庫でも有在庫でも、Productを「カタログの核」として全チャネルをリアルタイム同期。</p>
       </div>
     </div>
 
@@ -752,42 +802,124 @@
       </div>
     </div>
 
-    <h3 style="margin-top: 2.5rem; margin-bottom: 1.5rem;">現在の販売チャネルと拡張ロードマップ</h3>
+    <h3 style="margin-top: 2.5rem; margin-bottom: 1.5rem;">販売チャネル全体像</h3>
     <div class="grid-3">
       <div class="card" style="border-left: 3px solid var(--ebay-color);">
         <h3 style="color: var(--ebay-color);">eBay</h3>
-        <p>高額品の主戦場。¥900,000+の商品で実績のあるプラットフォーム。AI非対応だが直接検索・リピート顧客が強い。</p>
-        <span class="badge badge-success" style="margin-top: 0.75rem;">実装済み</span>
+        <p>高額品の主戦場。¥900,000+の商品で実績のあるプラットフォーム。直接検索・リピート顧客が強い。</p>
+        <span class="badge badge-success" style="margin-top: 0.75rem;">実装済み（直接API）</span>
       </div>
       <div class="card" style="border-left: 3px solid var(--joom-color);">
         <h3 style="color: var(--joom-color);">Joom</h3>
         <p>EU/CIS市場への入口。eBayがカバーしきれない欧州・CIS地域を補完。OAuth認証済み、出品パイプライン完成。</p>
-        <span class="badge badge-success" style="margin-top: 0.75rem;">実装済み</span>
+        <span class="badge badge-success" style="margin-top: 0.75rem;">実装済み（直接API）</span>
       </div>
       <div class="card" style="border-left: 3px solid var(--etsy-color);">
         <h3 style="color: var(--etsy-color);">Etsy</h3>
-        <p><strong>AI 3社対応（ChatGPT/Gemini/Copilot）。</strong>ヴィンテージ・ハンドメイドに特化。月額固定費ゼロ。AI経由の売上を取る必須チャネル。</p>
-        <span class="badge badge-warning" style="margin-top: 0.75rem;">実装済み・認証待ち</span>
+        <p><strong>AI 3社対応（ChatGPT/Gemini/Copilot）。</strong>ヴィンテージ・ハンドメイドに特化。月額固定費ゼロ。</p>
+        <span class="badge badge-warning" style="margin-top: 0.75rem;">実装済み・認証待ち（直接API）</span>
       </div>
       <div class="card" style="border-left: 3px solid var(--shopify-color);">
-        <h3 style="color: var(--shopify-color);">Shopify</h3>
-        <p><strong>ChatGPT + Perplexity対応。</strong>自社ストアでブランド構築。Schema.org構造化データでAI検索最適化。</p>
-        <span class="badge badge-warning" style="margin-top: 0.75rem;">実装済み・認証待ち</span>
+        <h3 style="color: var(--shopify-color);">Shopify <span class="badge badge-cyan" style="font-size:0.65rem;">Hub</span></h3>
+        <p><strong>ソーシャルコマースHubとしての二重の役割。</strong>自社ストア + Instagram/TikTok/Facebook/Pinterestへの配信ハブ。</p>
+        <span class="badge badge-warning" style="margin-top: 0.75rem;">実装済み・認証待ち（直接API）</span>
       </div>
-      <div class="card" style="border-left: 3px solid var(--pink);">
-        <h3 style="color: var(--pink);">Instagram Shop</h3>
-        <p>ソーシャルコマースの本命。ビジュアル訴求力が強く、ファッション・ジュエリー・ヴィンテージ品と親和性大。Shopify連携で在庫同期可能。</p>
-        <span class="badge badge-purple" style="margin-top: 0.75rem;">次期対応予定</span>
+      <div class="card" style="border-left: 3px solid var(--instagram-color);">
+        <h3 style="color: var(--instagram-color);">Instagram Shop</h3>
+        <p>ビジュアル訴求力が強く、ファッション・ジュエリー・ヴィンテージ品と親和性大。Shopify「Facebook & Instagram」チャネル経由。</p>
+        <span class="badge badge-purple" style="margin-top: 0.75rem;">次期対応予定（Shopify経由）</span>
       </div>
-      <div class="card" style="border-left: 3px solid var(--cyan);">
-        <h3 style="color: var(--cyan);">TikTok Shop</h3>
-        <p>ライブコマース急成長中。若年層への訴求力、バイラル拡散力が強み。ショート動画 + 商品タグで衝動買いを誘発。</p>
-        <span class="badge badge-purple" style="margin-top: 0.75rem;">次期対応予定</span>
+      <div class="card" style="border-left: 3px solid var(--tiktok-color);">
+        <h3 style="color: var(--tiktok-color);">TikTok Shop</h3>
+        <p>ライブコマース急成長中。若年層への訴求力、バイラル拡散力。Phase 1: Shopify経由 → Phase 2: 直接API。</p>
+        <span class="badge badge-purple" style="margin-top: 0.75rem;">次期対応予定（2段階）</span>
       </div>
     </div>
 
     <div class="info-box info-box-success" style="margin-top: 2rem;">
-      <strong>RAKUDAの設計思想:</strong> プラットフォームはプラグイン。新しい販売チャネル（Instagram, TikTok, Amazon Global, etc.）が出てきたら、APIクライアント + 出品サービス + ワーカーを追加するだけ。在庫一元管理の基盤は共通なので、チャネルが増えても運用負荷は変わらない。
+      <strong>RAKUDAの設計思想:</strong> プラットフォームはプラグイン。新しい販売チャネルが出てきたら、APIクライアント + 出品サービス + ワーカーを追加するだけ。在庫一元管理の基盤は共通なので、チャネルが増えても運用負荷は変わらない。
+    </div>
+  </div>
+</section>
+
+<!-- SHOPIFY HUB STRATEGY -->
+<section id="hub">
+  <div class="container">
+    <div class="section-label">Hub Strategy</div>
+    <h2 class="section-title">Shopify = ソーシャルコマース Hub</h2>
+    <p class="section-desc">Shopifyを単なる自社ECではなく、<strong>ソーシャルコマースへの配信ハブ</strong>として位置づける。Shopifyに商品を同期すれば、Instagram・TikTok・Facebook・Pinterestへ自動配信される。</p>
+
+    <!-- Hub Diagram -->
+    <div class="hub-diagram">
+      <div class="hub-center">Shopify<br>Hub</div>
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Shopifyに商品が登録されると、連携チャネルへ自動配信</div>
+      <div class="hub-spokes">
+        <div class="hub-spoke" style="border-top: 3px solid var(--shopify-color);">
+          <div class="hub-spoke-icon">🏬</div>
+          <div class="hub-spoke-title">Shopify Store</div>
+          <div class="hub-spoke-desc">自社EC / ブランドストア<br>AI検索最適化（Schema.org）</div>
+          <span class="badge badge-success" style="margin-top: 0.5rem;">実装済み</span>
+        </div>
+        <div class="hub-spoke" style="border-top: 3px solid var(--instagram-color);">
+          <div class="hub-spoke-icon">📸</div>
+          <div class="hub-spoke-title">Instagram Shop</div>
+          <div class="hub-spoke-desc">Facebook & Instagram チャネル<br>ビジュアルコマース</div>
+          <span class="badge badge-pink" style="margin-top: 0.5rem;">M-7: 次期対応</span>
+        </div>
+        <div class="hub-spoke" style="border-top: 3px solid var(--tiktok-color);">
+          <div class="hub-spoke-icon">🎵</div>
+          <div class="hub-spoke-title">TikTok Shop</div>
+          <div class="hub-spoke-desc">Phase 1: Shopify TikTokアプリ<br>ライブコマース・動画タグ</div>
+          <span class="badge badge-cyan" style="margin-top: 0.5rem;">M-8 Phase 1</span>
+        </div>
+        <div class="hub-spoke" style="border-top: 3px solid var(--info);">
+          <div class="hub-spoke-icon">👤</div>
+          <div class="hub-spoke-title">Facebook Shop</div>
+          <div class="hub-spoke-desc">Facebook & Instagram と同時<br>Metaコマース統合</div>
+          <span class="badge badge-info" style="margin-top: 0.5rem;">自動連携</span>
+        </div>
+        <div class="hub-spoke" style="border-top: 3px solid var(--danger);">
+          <div class="hub-spoke-icon">📌</div>
+          <div class="hub-spoke-title">Pinterest</div>
+          <div class="hub-spoke-desc">Shopify Pinterestアプリ<br>ビジュアルディスカバリー</div>
+          <span class="badge badge-purple" style="margin-top: 0.5rem;">将来対応</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">なぜ Shopify Hub なのか</h3>
+    <div class="grid-3">
+      <div class="card">
+        <h3>開発コスト最小化</h3>
+        <p>Shopify連携（M-4）は実装済み。Instagram/TikTokはShopifyの公式チャネルアプリをインストールするだけで在庫・注文が自動同期される。追加のAPI開発はほぼゼロ。</p>
+      </div>
+      <div class="card">
+        <h3>在庫の自動同期</h3>
+        <p>RAKUDAがShopifyの在庫を更新すれば、Instagram/TikTokの在庫も自動で反映される。在庫一元管理の原則を壊さずにチャネルを拡張できる。</p>
+      </div>
+      <div class="card">
+        <h3>注文の統合管理</h3>
+        <p>Instagram/TikTok経由の注文はShopifyの注文として入ってくる。既存のShopify注文同期の仕組みで一元管理。追加実装なし。</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Hub の限界と直接API移行の境界条件</h3>
+    <div class="info-box info-box-warning">
+      Shopify Hubは「最速で最低コストで拡張する」戦略。ただし、チャネル固有の機能（TikTokのライブコマースプロモーションAPI、独自の価格設定など）が必要になった場合は、直接API連携に移行する。
+    </div>
+
+    <div class="arch-box" style="margin-top: 1.5rem;">
+      <table class="tech-table">
+        <thead>
+          <tr><th>移行トリガー</th><th>条件</th><th>対応</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>注文量</td><td>月間TikTok注文 &gt; 100件</td><td>直接API（tiktok-api.ts）で注文処理最適化</td></tr>
+          <tr><td>機能制約</td><td>ライブコマースプロモーションAPI必要</td><td>TikTok Shop Open API直接連携（M-8 Phase 2）</td></tr>
+          <tr><td>レート制限</td><td>Shopify APIの同期頻度が不足</td><td>直接API + Webhookでリアルタイム化</td></tr>
+          <tr><td>手数料最適化</td><td>Shopify経由手数料 &gt; 直接手数料</td><td>直接API連携で中間マージン削減</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -797,7 +929,7 @@
   <div class="container">
     <div class="section-label">Solution</div>
     <h2 class="section-title">RAKUDAが提供する「全自動越境EC」</h2>
-    <p class="section-desc">日本のEC（ヤフオク・メルカリ・Amazon JP）から商品情報を取得し、海外4プラットフォームへ全自動で出品・在庫一元管理するシステム。</p>
+    <p class="section-desc">日本のEC（ヤフオク・メルカリ・Amazon JP）から商品情報を取得し、最適なチャネルへ全自動で出品。Shopify Hub経由でソーシャルコマースにも展開。</p>
 
     <!-- Business Model Flow -->
     <div class="flow">
@@ -810,31 +942,49 @@
       <div class="flow-step" style="border-color: var(--accent);">
         <div class="flow-step-icon">🐪</div>
         <div class="flow-step-title">RAKUDA</div>
-        <div class="flow-step-desc">AI翻訳 / 画像処理<br>自動出品 / 在庫管理</div>
+        <div class="flow-step-desc">AI翻訳 / 画像処理<br>カタログ管理 / ルーティング</div>
       </div>
       <div class="flow-arrow">&#10132;</div>
       <div class="flow-step" style="border-color: var(--ebay-color);">
         <div class="flow-step-icon">🛒</div>
         <div class="flow-step-title">eBay</div>
-        <div class="flow-step-desc">高額品<br>¥900K+</div>
+        <div class="flow-step-desc">高額品<br>直接API</div>
       </div>
-      <div class="flow-arrow">&#10132;</div>
+    </div>
+    <div class="flow" style="padding-top: 0;">
+      <div class="flow-step" style="border-color: var(--accent); visibility: hidden;">
+        <div class="flow-step-icon">🐪</div>
+        <div class="flow-step-title">RAKUDA</div>
+      </div>
+      <div class="flow-arrow" style="visibility: hidden;">&#10132;</div>
       <div class="flow-step" style="border-color: var(--joom-color);">
         <div class="flow-step-icon">🌍</div>
         <div class="flow-step-title">Joom</div>
-        <div class="flow-step-desc">EU/CIS市場<br>一般商品</div>
+        <div class="flow-step-desc">EU/CIS市場<br>直接API</div>
       </div>
       <div class="flow-arrow">&#10132;</div>
       <div class="flow-step" style="border-color: var(--etsy-color);">
         <div class="flow-step-icon">🏺</div>
         <div class="flow-step-title">Etsy</div>
-        <div class="flow-step-desc">ヴィンテージ<br>ハンドメイド</div>
+        <div class="flow-step-desc">ヴィンテージ<br>直接API</div>
       </div>
       <div class="flow-arrow">&#10132;</div>
       <div class="flow-step" style="border-color: var(--shopify-color);">
         <div class="flow-step-icon">🏬</div>
-        <div class="flow-step-title">Shopify</div>
-        <div class="flow-step-desc">ブランド品<br>AI最適化</div>
+        <div class="flow-step-title">Shopify Hub</div>
+        <div class="flow-step-desc">自社EC + 配信Hub</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step" style="border-color: var(--instagram-color);">
+        <div class="flow-step-icon">📸</div>
+        <div class="flow-step-title">Instagram</div>
+        <div class="flow-step-desc">ビジュアル</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step" style="border-color: var(--tiktok-color);">
+        <div class="flow-step-icon">🎵</div>
+        <div class="flow-step-title">TikTok</div>
+        <div class="flow-step-desc">ライブコマース</div>
       </div>
     </div>
 
@@ -845,11 +995,11 @@
       </div>
       <div class="card">
         <h3>販路と売上の最大化</h3>
-        <p>商品特性に応じて最適なプラットフォームへ自動ルーティング。高額品→eBay、ヴィンテージ→Etsy、ブランド品→Shopify。</p>
+        <p>商品特性に応じて最適なチャネルへ自動ルーティング。さらにShopify Hub経由でソーシャルコマースへ自動展開。</p>
       </div>
       <div class="card">
         <h3>完全な在庫一元管理</h3>
-        <p>4プラットフォームの在庫をリアルタイム同期。在庫切れで自動停止、入荷で自動再開。</p>
+        <p>Productを「カタログの核（Single Source of Truth）」として、全チャネルの在庫をリアルタイム同期。無在庫・有在庫・ハイブリッドすべてに対応。</p>
       </div>
     </div>
   </div>
@@ -869,9 +1019,9 @@
         <div class="kpi-change positive">60倍高速化</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-value">4x</div>
-        <div class="kpi-label">販路カバレッジ</div>
-        <div class="kpi-change positive">1 → 4プラットフォーム</div>
+        <div class="kpi-value">6+</div>
+        <div class="kpi-label">販売チャネル</div>
+        <div class="kpi-change positive">1 → 6+チャネル</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-value">0%</div>
@@ -896,12 +1046,12 @@
         </div>
       </div>
       <div class="card">
-        <h3>在庫一元管理 → 注文統合</h3>
-        <p>Productテーブルを単一の在庫ソースとして4プラットフォームをリアルタイム同期。注文が入れば自動で在庫減算し、全プラットフォームに反映。在庫切れ時は自動で出品停止、入荷時は自動再開。</p>
+        <h3>カタログ一元管理 → 全チャネル同期</h3>
+        <p>Productテーブルを「カタログの核」として全チャネルをリアルタイム同期。注文が入れば自動で在庫減算し、全チャネルに反映。Shopify Hub経由でInstagram/TikTokの在庫も自動更新。</p>
         <div style="margin-top: 1rem;">
           <span class="badge badge-success">リアルタイム同期</span>
           <span class="badge badge-warning">自動停止/再開</span>
-          <span class="badge badge-info">注文統合</span>
+          <span class="badge badge-cyan">Hub配信</span>
         </div>
       </div>
     </div>
@@ -935,21 +1085,27 @@
       </div>
       <div class="flow-arrow">&#10132;</div>
       <div class="flow-step">
+        <div class="flow-step-icon">📋</div>
+        <div class="flow-step-title">カタログ登録</div>
+        <div class="flow-step-desc">Product = SSoT<br>Source管理</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-step">
         <div class="flow-step-icon">🚀</div>
         <div class="flow-step-title">ルーティング</div>
-        <div class="flow-step-desc">最適PF選定<br>自動判別</div>
+        <div class="flow-step-desc">最適チャネル選定<br>自動判別</div>
       </div>
       <div class="flow-arrow">&#10132;</div>
       <div class="flow-step">
         <div class="flow-step-icon">📤</div>
         <div class="flow-step-title">自動出品</div>
-        <div class="flow-step-desc">4PF同時<br>API連携</div>
+        <div class="flow-step-desc">6+チャネル同時<br>API連携</div>
       </div>
       <div class="flow-arrow">&#10132;</div>
       <div class="flow-step">
         <div class="flow-step-icon">🔄</div>
         <div class="flow-step-title">在庫同期</div>
-        <div class="flow-step-desc">リアルタイム<br>全PF統合</div>
+        <div class="flow-step-desc">リアルタイム<br>全チャネル統合</div>
       </div>
     </div>
 
@@ -968,8 +1124,86 @@
         <p>製造年20年以上のヴィンテージ商品を自動判定。最大13タグの最適化、ヴィンテージカテゴリ自動分類。手数料12.5%考慮。</p>
       </div>
       <div class="card" style="border-left: 3px solid var(--shopify-color);">
-        <h3 style="color: var(--shopify-color);">Shopify</h3>
-        <p>ブランド品を自動判定しルーティング。AI商品説明最適化、Schema.org構造化データ、メタフィールドでAI検索最適化。</p>
+        <h3 style="color: var(--shopify-color);">Shopify Hub</h3>
+        <p>ブランド品を自動判定しルーティング。同時にInstagram/TikTokへ自動配信。AI商品説明最適化、Schema.org構造化データ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVENTORY MODEL -->
+<section id="inventory-model">
+  <div class="container">
+    <div class="section-label">Inventory Model</div>
+    <h2 class="section-title">カタログ &times; 在庫一元管理モデル</h2>
+    <p class="section-desc">Productは「カタログの核（Single Source of Truth）」。在庫は別概念のSourceで管理し、無在庫・有在庫・ハイブリッドすべてに対応する。</p>
+
+    <div class="grid-2" style="margin-bottom: 3rem;">
+      <div class="card" style="border-top: 3px solid var(--accent);">
+        <h3>Product = カタログの核（SSoT）</h3>
+        <p>Productテーブルは「何を売るか」を定義するカタログコア。商品名、翻訳、価格、画像、属性情報を一元管理。各チャネルの出品はProductから派生する。</p>
+        <div class="code-block" style="margin-top: 1rem;">
+<span class="comment">// Product = カタログ情報（何を売るか）</span>
+<span class="type">Product</span> {
+  id, title, titleEn, price,
+  description, images[], attributes,
+  <span class="accent">inventoryMode</span>: <span class="string">"STOCKED" | "DROPSHIP" | "HYBRID"</span>
+}
+        </div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--info);">
+        <h3>Source = 在庫の出どころ</h3>
+        <p>在庫を「どこから仕入れるか」として分離管理。無在庫（仕入先在庫参照）、有在庫（自社倉庫）、ハイブリッド（複数ソース）に対応。</p>
+        <div class="code-block" style="margin-top: 1rem;">
+<span class="comment">// Source = 在庫の出どころ（どこにあるか）</span>
+<span class="type">Source</span> {
+  type: <span class="string">"WAREHOUSE" | "SUPPLIER" | "ON_DEMAND"</span>
+  quantity, supplierUrl?,
+  <span class="accent">lastCheckedAt</span>: DateTime
+}
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom: 1.5rem;">3つの在庫モデル</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>有在庫（STOCKED）</h3>
+        <p>自社倉庫に実在庫を保有。quantity = 実在庫数。売れたら在庫減算 → 全チャネル同期。在庫0で自動出品停止、入荷で自動再開。</p>
+        <span class="badge badge-success" style="margin-top: 0.75rem;">実装済み</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>無在庫（DROPSHIP）</h3>
+        <p>仕入先の在庫を参照して出品。定期的にSupplier URLをチェックし、在庫状況を反映。売れたら仕入先に発注。</p>
+        <span class="badge badge-warning" style="margin-top: 0.75rem;">設計済み</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔀</div>
+        <h3>ハイブリッド（HYBRID）</h3>
+        <p>一部有在庫 + 一部無在庫。自社在庫を優先出荷し、在庫切れ時は仕入先にフォールバック。複数仕入先の優先度設定も可能。</p>
+        <span class="badge badge-warning" style="margin-top: 0.75rem;">設計済み</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">段階的リアルタイム在庫監視</h3>
+    <div class="grid-2">
+      <div class="card" style="border-left: 3px solid var(--success);">
+        <h3>Phase 1: APIポーリング + バッチ同期（現在）</h3>
+        <p>定期的にAPIを呼び出して在庫状況を確認し、差分を一括同期。BullMQの定期ジョブで15分〜1時間間隔で実行。安定性重視。</p>
+        <div style="margin-top: 0.75rem;">
+          <span class="badge badge-success">稼働中</span>
+          <span class="badge badge-info">15分間隔</span>
+        </div>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--purple);">
+        <h3>Phase 2: Webhook + イベント駆動（将来）</h3>
+        <p>各プラットフォームのWebhookを受信し、注文・在庫変動をリアルタイムで検知。イベント駆動で即座に全チャネルへ同期。遅延ゼロを目指す。</p>
+        <div style="margin-top: 0.75rem;">
+          <span class="badge badge-purple">将来実装</span>
+          <span class="badge badge-warning">リアルタイム</span>
+        </div>
       </div>
     </div>
   </div>
@@ -978,16 +1212,16 @@
 <!-- PLATFORMS -->
 <section id="platforms">
   <div class="container">
-    <div class="section-label">Platforms</div>
-    <h2 class="section-title">4プラットフォーム連携の詳細</h2>
-    <p class="section-desc">各プラットフォームの特性を活かした出品戦略と実装状況。</p>
+    <div class="section-label">Channels</div>
+    <h2 class="section-title">6+チャネル連携の詳細</h2>
+    <p class="section-desc">各チャネルの特性を活かした出品戦略と実装状況。直接API連携とShopify Hub経由の2パターン。</p>
 
     <div class="grid-2">
       <!-- eBay -->
       <div class="platform-card" style="border-top: 3px solid var(--ebay-color);">
         <div class="platform-header">
           <span class="platform-name" style="color: var(--ebay-color);">eBay</span>
-          <span class="badge badge-success">OAuth済</span>
+          <span class="badge badge-success">OAuth済・直接API</span>
         </div>
         <div class="platform-body">
           <ul>
@@ -1009,7 +1243,7 @@
       <div class="platform-card" style="border-top: 3px solid var(--joom-color);">
         <div class="platform-header">
           <span class="platform-name" style="color: var(--joom-color);">Joom</span>
-          <span class="badge badge-success">OAuth済</span>
+          <span class="badge badge-success">OAuth済・直接API</span>
         </div>
         <div class="platform-body">
           <ul>
@@ -1031,7 +1265,7 @@
       <div class="platform-card" style="border-top: 3px solid var(--etsy-color);">
         <div class="platform-header">
           <span class="platform-name" style="color: var(--etsy-color);">Etsy</span>
-          <span class="badge badge-warning">実装済・認証待ち</span>
+          <span class="badge badge-warning">実装済・認証待ち・直接API</span>
         </div>
         <div class="platform-body">
           <ul>
@@ -1052,21 +1286,65 @@
       <!-- Shopify -->
       <div class="platform-card" style="border-top: 3px solid var(--shopify-color);">
         <div class="platform-header">
-          <span class="platform-name" style="color: var(--shopify-color);">Shopify</span>
-          <span class="badge badge-warning">実装済・認証待ち</span>
+          <span class="platform-name" style="color: var(--shopify-color);">Shopify <span class="badge badge-cyan" style="font-size:0.6rem;">Social Commerce Hub</span></span>
+          <span class="badge badge-warning">実装済・認証待ち・直接API</span>
         </div>
         <div class="platform-body">
           <ul>
             <li>Shopify Admin REST API (2024-01) 完全実装</li>
             <li>AI商品説明最適化（ChatGPT/Gemini向け構造化データ）</li>
             <li>Schema.org構造化HTML自動生成</li>
-            <li>メタフィールドでAI検索発見性向上</li>
+            <li><strong>Instagram/TikTok/Facebook/Pinterestへの配信Hub</strong></li>
             <li>Webhook / 双方向在庫同期</li>
           </ul>
           <div class="platform-stat">
             <div class="platform-stat-item"><div class="platform-stat-value">6,805B</div><div class="platform-stat-label">APIクライアント</div></div>
             <div class="platform-stat-item"><div class="platform-stat-value">16,335B</div><div class="platform-stat-label">出品サービス</div></div>
-            <div class="platform-stat-item"><div class="platform-stat-value">AI</div><div class="platform-stat-label">最適化済</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">Hub</div><div class="platform-stat-label">ソーシャル配信</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instagram Shop -->
+      <div class="platform-card" style="border-top: 3px solid var(--instagram-color);">
+        <div class="platform-header">
+          <span class="platform-name" style="color: var(--instagram-color);">Instagram Shop</span>
+          <span class="badge badge-pink">M-7: Shopify経由</span>
+        </div>
+        <div class="platform-body">
+          <ul>
+            <li>Shopify「Facebook & Instagram」チャネルアプリ</li>
+            <li>Metaがアプリ内決済を廃止 → ウェブサイト決済（Shopify）</li>
+            <li>商品カタログ自動同期（Shopify → Instagram）</li>
+            <li>ビジュアルコマース: フィード投稿 × 商品タグ</li>
+            <li>追加API開発: ほぼゼロ（Shopify連携で自動）</li>
+          </ul>
+          <div class="platform-stat">
+            <div class="platform-stat-item"><div class="platform-stat-value">~0行</div><div class="platform-stat-label">追加開発</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">自動</div><div class="platform-stat-label">在庫同期</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">Meta</div><div class="platform-stat-label">Commerce</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TikTok Shop -->
+      <div class="platform-card" style="border-top: 3px solid var(--tiktok-color);">
+        <div class="platform-header">
+          <span class="platform-name" style="color: var(--tiktok-color);">TikTok Shop</span>
+          <span class="badge badge-cyan">M-8: 2段階</span>
+        </div>
+        <div class="platform-body">
+          <ul>
+            <li><strong>Phase 1:</strong> Shopify公式TikTokアプリ（商品・在庫自動同期）</li>
+            <li><strong>Phase 2:</strong> TikTok Shop Open API直接連携（tiktok-api.ts）</li>
+            <li>ライブコマース: プロモーションAPI対応（Phase 2）</li>
+            <li>ショート動画 × 商品タグ</li>
+            <li>日本対応済み（TikTok Shop Japan）</li>
+          </ul>
+          <div class="platform-stat">
+            <div class="platform-stat-item"><div class="platform-stat-value">2段階</div><div class="platform-stat-label">実装戦略</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">REST</div><div class="platform-stat-label">Open API</div></div>
+            <div class="platform-stat-item"><div class="platform-stat-value">JP</div><div class="platform-stat-label">対応済み</div></div>
           </div>
         </div>
       </div>
@@ -1105,7 +1383,7 @@
         </div>
       </div>
       <div class="arch-layer">
-        <div class="arch-layer-title">Worker</div>
+        <div class="arch-layer-title">Worker (Direct API)</div>
         <div class="arch-items">
           <div class="arch-item">BullMQ</div>
           <div class="arch-item">Redis</div>
@@ -1114,6 +1392,21 @@
           <div class="arch-item">Etsy Publish</div>
           <div class="arch-item">Shopify Sync</div>
           <div class="arch-item">Inventory Sync</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-title">Social Commerce (via Shopify Hub)</div>
+        <div class="arch-items">
+          <div class="arch-item" style="border-color: var(--instagram-color);">Instagram Shop</div>
+          <div class="arch-item" style="border-color: var(--tiktok-color);">TikTok Shop (Phase 1)</div>
+          <div class="arch-item" style="border-color: var(--info);">Facebook Shop</div>
+          <div class="arch-item" style="border-color: var(--danger);">Pinterest</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-title">Worker (Direct API - Future)</div>
+        <div class="arch-items">
+          <div class="arch-item" style="border-color: var(--tiktok-color);">TikTok API (Phase 2)</div>
         </div>
       </div>
       <div class="arch-layer">
@@ -1126,13 +1419,14 @@
         </div>
       </div>
       <div class="arch-layer">
-        <div class="arch-layer-title">AI / External</div>
+        <div class="arch-layer-title">AI / External APIs</div>
         <div class="arch-items">
           <div class="arch-item">OpenAI GPT-4o</div>
           <div class="arch-item">eBay API</div>
           <div class="arch-item">Joom API v3</div>
           <div class="arch-item">Etsy API v3</div>
           <div class="arch-item">Shopify Admin API</div>
+          <div class="arch-item" style="border-color: var(--tiktok-color);">TikTok Shop Open API</div>
         </div>
       </div>
       <div class="arch-layer">
@@ -1154,6 +1448,13 @@
     <span class="string">api/</span>          <span class="comment"># Express.js APIサーバー (port 3000)</span>
     <span class="string">web/</span>          <span class="comment"># Next.js フロントエンド (port 3002)</span>
     <span class="string">worker/</span>       <span class="comment"># BullMQ ワーカープロセス</span>
+      <span class="string">lib/</span>
+        ebay-api.ts, ebay-publish-service.ts
+        joom-api.ts, joom-publish-service.ts
+        etsy-api.ts, etsy-publish-service.ts
+        shopify-api.ts, shopify-publish-service.ts
+        <span class="accent">tiktok-api.ts</span>  <span class="comment"># Phase 2で追加予定</span>
+        inventory-manager.ts, marketplace-router.ts
 <span class="comment">  # 共有パッケージ</span>
   <span class="keyword">packages/</span>
     <span class="string">database/</span>     <span class="comment"># Prisma スキーマ・クライアント</span>
@@ -1173,26 +1474,41 @@
   <div class="container">
     <div class="section-label">Database Design</div>
     <h2 class="section-title">データベース設計</h2>
-    <p class="section-desc">Prisma ORMによるスキーマ管理。マルチプラットフォーム対応の拡張済みモデル。</p>
+    <p class="section-desc">Prisma ORMによるスキーマ管理。カタログ中心 + 在庫分離のマルチチャネル対応モデル。</p>
 
     <div class="schema-grid">
       <div class="schema-card" style="border-top: 2px solid var(--accent);">
-        <div class="schema-card-header"><span style="color:var(--accent);">Product</span> <span class="badge badge-warning" style="font-size:0.65rem;">Core</span></div>
+        <div class="schema-card-header"><span style="color:var(--accent);">Product</span> <span class="badge badge-warning" style="font-size:0.65rem;">Catalog Core / SSoT</span></div>
         <div class="schema-card-body">
           <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
           <div class="schema-field"><span class="schema-field-name">title</span><span class="schema-field-type">String</span></div>
           <div class="schema-field"><span class="schema-field-name">titleEn</span><span class="schema-field-type">String?</span></div>
           <div class="schema-field"><span class="schema-field-name">price</span><span class="schema-field-type">Float</span></div>
           <div class="schema-field"><span class="schema-field-name">quantity</span><span class="schema-field-type">Int</span></div>
+          <div class="schema-field"><span class="schema-field-name">inventoryMode</span><span class="schema-field-type">InventoryMode</span></div>
           <div class="schema-field"><span class="schema-field-name">source</span><span class="schema-field-type">Source</span></div>
           <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">ProductStatus</span></div>
           <div class="schema-field"><span class="schema-field-name">inventoryEvents</span><span class="schema-field-type">[]</span><span class="schema-field-key">FK</span></div>
           <div class="schema-field"><span class="schema-field-name">marketplaceSyncStates</span><span class="schema-field-type">[]</span><span class="schema-field-key">FK</span></div>
+          <div class="schema-field"><span class="schema-field-name">supplierSources</span><span class="schema-field-type">[]</span><span class="schema-field-key">FK</span></div>
+        </div>
+      </div>
+
+      <div class="schema-card" style="border-top: 2px solid var(--purple);">
+        <div class="schema-card-header"><span style="color:var(--purple);">SupplierSource</span> <span class="badge badge-purple" style="font-size:0.65rem;">New</span></div>
+        <div class="schema-card-body">
+          <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
+          <div class="schema-field"><span class="schema-field-name">productId</span><span class="schema-field-type">String</span><span class="schema-field-key">FK</span></div>
+          <div class="schema-field"><span class="schema-field-name">type</span><span class="schema-field-type">SourceType</span></div>
+          <div class="schema-field"><span class="schema-field-name">supplierUrl</span><span class="schema-field-type">String?</span></div>
+          <div class="schema-field"><span class="schema-field-name">quantity</span><span class="schema-field-type">Int</span></div>
+          <div class="schema-field"><span class="schema-field-name">priority</span><span class="schema-field-type">Int</span></div>
+          <div class="schema-field"><span class="schema-field-name">lastCheckedAt</span><span class="schema-field-type">DateTime</span></div>
         </div>
       </div>
 
       <div class="schema-card" style="border-top: 2px solid var(--success);">
-        <div class="schema-card-header"><span style="color:var(--success);">InventoryEvent</span> <span class="badge badge-success" style="font-size:0.65rem;">New</span></div>
+        <div class="schema-card-header"><span style="color:var(--success);">InventoryEvent</span></div>
         <div class="schema-card-body">
           <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
           <div class="schema-field"><span class="schema-field-name">productId</span><span class="schema-field-type">String</span><span class="schema-field-key">FK</span></div>
@@ -1206,7 +1522,7 @@
       </div>
 
       <div class="schema-card" style="border-top: 2px solid var(--info);">
-        <div class="schema-card-header"><span style="color:var(--info);">MarketplaceSyncState</span> <span class="badge badge-info" style="font-size:0.65rem;">New</span></div>
+        <div class="schema-card-header"><span style="color:var(--info);">MarketplaceSyncState</span></div>
         <div class="schema-card-body">
           <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
           <div class="schema-field"><span class="schema-field-name">productId</span><span class="schema-field-type">String</span><span class="schema-field-key">FK</span></div>
@@ -1219,7 +1535,7 @@
       </div>
 
       <div class="schema-card" style="border-top: 2px solid var(--etsy-color);">
-        <div class="schema-card-header"><span style="color:var(--etsy-color);">EtsyListing</span> <span class="badge badge-success" style="font-size:0.65rem;">New</span></div>
+        <div class="schema-card-header"><span style="color:var(--etsy-color);">EtsyListing</span></div>
         <div class="schema-card-body">
           <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">String</span><span class="schema-field-key">PK</span></div>
           <div class="schema-field"><span class="schema-field-name">productId</span><span class="schema-field-type">String</span><span class="schema-field-key">FK</span></div>
@@ -1231,13 +1547,15 @@
         </div>
       </div>
 
-      <div class="schema-card" style="border-top: 2px solid var(--purple);">
-        <div class="schema-card-header"><span style="color:var(--purple);">Marketplace</span> <span class="badge badge-purple" style="font-size:0.65rem;">Enum</span></div>
+      <div class="schema-card" style="border-top: 2px solid var(--pink);">
+        <div class="schema-card-header"><span style="color:var(--pink);">Marketplace</span> <span class="badge badge-pink" style="font-size:0.65rem;">Enum</span></div>
         <div class="schema-card-body">
-          <div class="schema-field"><span class="schema-field-name" style="color:var(--ebay-color);">EBAY</span></div>
-          <div class="schema-field"><span class="schema-field-name" style="color:var(--joom-color);">JOOM</span></div>
-          <div class="schema-field"><span class="schema-field-name" style="color:var(--etsy-color);">ETSY</span></div>
-          <div class="schema-field"><span class="schema-field-name" style="color:var(--shopify-color);">SHOPIFY</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--ebay-color);">EBAY</span><span class="schema-field-type">直接API</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--joom-color);">JOOM</span><span class="schema-field-type">直接API</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--etsy-color);">ETSY</span><span class="schema-field-type">直接API</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--shopify-color);">SHOPIFY</span><span class="schema-field-type">直接API + Hub</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--instagram-color);">INSTAGRAM_SHOP</span><span class="schema-field-type">Shopify経由</span></div>
+          <div class="schema-field"><span class="schema-field-name" style="color:var(--tiktok-color);">TIKTOK_SHOP</span><span class="schema-field-type">Shopify→直接</span></div>
         </div>
       </div>
 
@@ -1250,6 +1568,15 @@
           <div class="schema-field"><span class="schema-field-name">totalAmount</span><span class="schema-field-type">Float</span></div>
           <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">OrderStatus</span></div>
           <div class="schema-field"><span class="schema-field-name">items</span><span class="schema-field-type">OrderItem[]</span><span class="schema-field-key">FK</span></div>
+        </div>
+      </div>
+
+      <div class="schema-card" style="border-top: 2px solid var(--warning);">
+        <div class="schema-card-header"><span style="color:var(--warning);">InventoryMode</span> <span class="badge badge-warning" style="font-size:0.65rem;">Enum</span></div>
+        <div class="schema-card-body">
+          <div class="schema-field"><span class="schema-field-name">STOCKED</span><span class="schema-field-type">有在庫</span></div>
+          <div class="schema-field"><span class="schema-field-name">DROPSHIP</span><span class="schema-field-type">無在庫</span></div>
+          <div class="schema-field"><span class="schema-field-name">HYBRID</span><span class="schema-field-type">ハイブリッド</span></div>
         </div>
       </div>
     </div>
@@ -1273,13 +1600,14 @@
             </thead>
             <tbody>
               <tr><td style="color:var(--success);">GET</td><td><code>/api/inventory/summary</code></td><td>在庫サマリー</td></tr>
-              <tr><td style="color:var(--success);">GET</td><td><code>/api/inventory/products</code></td><td>商品一覧</td></tr>
+              <tr><td style="color:var(--success);">GET</td><td><code>/api/inventory/products</code></td><td>商品一覧（カタログ）</td></tr>
               <tr><td style="color:var(--info);">POST</td><td><code>/api/inventory/sync/:id</code></td><td>在庫同期実行</td></tr>
-              <tr><td style="color:var(--success);">GET</td><td><code>/api/marketplace/status</code></td><td>PF接続状態</td></tr>
-              <tr><td style="color:var(--info);">POST</td><td><code>/api/marketplace/:pf/connect</code></td><td>PF接続</td></tr>
+              <tr><td style="color:var(--success);">GET</td><td><code>/api/marketplace/status</code></td><td>全チャネル接続状態</td></tr>
+              <tr><td style="color:var(--info);">POST</td><td><code>/api/marketplace/:pf/connect</code></td><td>チャネル接続</td></tr>
               <tr><td style="color:var(--warning);">PUT</td><td><code>/api/marketplace/:pf/settings</code></td><td>同期設定更新</td></tr>
               <tr><td style="color:var(--success);">GET</td><td><code>/api/etsy/auth</code></td><td>Etsy OAuth開始</td></tr>
               <tr><td style="color:var(--success);">GET</td><td><code>/api/shopify/auth</code></td><td>Shopify OAuth開始</td></tr>
+              <tr><td style="color:var(--info);">POST</td><td><code>/api/shopify/hub/channels</code></td><td>Hub チャネル設定</td></tr>
             </tbody>
           </table>
         </div>
@@ -1294,9 +1622,11 @@
             </thead>
             <tbody>
               <tr><td>ebay-publish</td><td style="color:var(--ebay-color);">ebay</td><td>publish, sync-orders, fulfill</td></tr>
+              <tr><td>joom-publish</td><td style="color:var(--joom-color);">joom</td><td>publish, sync-orders</td></tr>
               <tr><td>etsy-publish</td><td style="color:var(--etsy-color);">etsy</td><td>publish, sync-orders, sync-inventory</td></tr>
               <tr><td>shopify-sync</td><td style="color:var(--shopify-color);">shopify</td><td>publish, sync-orders, sync-inventory, fulfill</td></tr>
               <tr><td>inventory-sync</td><td style="color:var(--accent);">inventory</td><td>sync-all, reconcile, route-product</td></tr>
+              <tr><td style="color:var(--tiktok-color);">tiktok-sync</td><td style="color:var(--tiktok-color);">tiktok</td><td>publish, sync-orders (Phase 2)</td></tr>
             </tbody>
           </table>
         </div>
@@ -1451,7 +1781,7 @@
   <div class="container">
     <div class="section-label">Roadmap</div>
     <h2 class="section-title">ロードマップ</h2>
-    <p class="section-desc">実装済みの基盤の上に、実運用に向けた次のステップを着実に進める。</p>
+    <p class="section-desc">実装済みの基盤の上に、ソーシャルコマース拡張と実運用に向けた次のステップを着実に進める。</p>
 
     <div class="timeline">
       <div class="timeline-item completed">
@@ -1466,7 +1796,7 @@
       </div>
       <div class="timeline-item completed">
         <div class="timeline-date">Phase M-1〜M-6 / 完了</div>
-        <div class="timeline-title">マルチプラットフォーム統合</div>
+        <div class="timeline-title">マルチプラットフォーム統合（4PF）</div>
         <div class="timeline-desc">DB拡張、eBay出品サービス、Etsy連携、Shopify連携、在庫一元管理、統合管理UI。</div>
       </div>
       <div class="timeline-item completed">
@@ -1485,19 +1815,29 @@
         <div class="timeline-desc">テスト商品1件でEtsy/Shopifyフルフロー確認。出品→注文→在庫同期のE2Eテスト。</div>
       </div>
       <div class="timeline-item upcoming">
+        <div class="timeline-date">M-7 / Instagram Shop</div>
+        <div class="timeline-title">Instagram Shop連携（Shopify Hub経由）</div>
+        <div class="timeline-desc">Shopify「Facebook & Instagram」チャネルアプリ設定。商品カタログ自動同期。ビジュアルコマース向け画像最適化。追加開発コスト: ほぼゼロ。</div>
+      </div>
+      <div class="timeline-item upcoming">
+        <div class="timeline-date">M-8 Phase 1 / TikTok Shop</div>
+        <div class="timeline-title">TikTok Shop連携（Shopify Hub経由）</div>
+        <div class="timeline-desc">Shopify公式TikTokアプリ設定。商品・在庫の自動同期。ショート動画 × 商品タグ。追加開発コスト: 最小限。</div>
+      </div>
+      <div class="timeline-item upcoming">
+        <div class="timeline-date">M-8 Phase 2 / TikTok Direct</div>
+        <div class="timeline-title">TikTok Shop直接API連携</div>
+        <div class="timeline-desc">TikTok Shop Open API直接連携（tiktok-api.ts作成）。ライブコマースプロモーションAPI。月間注文100件超で移行判断。</div>
+      </div>
+      <div class="timeline-item upcoming">
         <div class="timeline-date">INT-5〜INT-6</div>
         <div class="timeline-title">本格運用準備</div>
-        <div class="timeline-desc">全4プラットフォームでの在庫同期結合テスト。本番環境構築とデプロイ。</div>
+        <div class="timeline-desc">全6+チャネルでの在庫同期結合テスト。本番環境構築とデプロイ。Webhook/イベント駆動のリアルタイム同期。</div>
       </div>
       <div class="timeline-item upcoming">
         <div class="timeline-date">Future</div>
         <div class="timeline-title">スケーリングと最適化</div>
-        <div class="timeline-desc">売上データ分析、価格最適化の実運用、AI商品説明のA/Bテスト。</div>
-      </div>
-      <div class="timeline-item upcoming">
-        <div class="timeline-date">Future</div>
-        <div class="timeline-title">ソーシャルコマース拡張（Instagram / TikTok）</div>
-        <div class="timeline-desc">Instagram Shop連携（Shopify経由の在庫同期）、TikTok Shop連携（ライブコマース・ショート動画×商品タグ）。チャネルを増やしても在庫一元管理の基盤は共通。</div>
+        <div class="timeline-desc">売上データ分析、価格最適化の実運用、AI商品説明のA/Bテスト。Pinterest連携、Amazon Global展開検討。</div>
       </div>
     </div>
   </div>
@@ -1510,6 +1850,7 @@
     <p>越境EC自動化システム - 商品を世界へ楽に運ぶ</p>
     <p style="margin-top: 1rem; font-size: 0.78rem;">
       Built with Next.js 16 / Express.js / TypeScript / PostgreSQL / BullMQ / OpenAI GPT-4o<br>
+      6+ Channels: eBay / Joom / Etsy / Shopify Hub / Instagram / TikTok<br>
       Last updated: 2026-02-21 | <a href="https://github.com/naokijodan">naokijodan</a>
     </p>
   </div>
